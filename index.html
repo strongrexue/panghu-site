@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>胖虎音乐 PanghuMusic — 应用说明</title>
+<meta name="description" content="胖虎音乐（PanghuMusic）是一款本地音乐播放器。用户主动扫码授权后，可将自己 115 网盘指定文件夹中的音频文件作为在线曲库流式播放。不上传、不分享、不向任何第三方分发文件。">
+<link rel="icon" href="logo.png" type="image/png">
+<style>
+  :root {
+    --bg: #0f1115;
+    --panel: #171a21;
+    --line: #262b35;
+    --text: #e8eaed;
+    --muted: #9aa3b2;
+    --accent: #4f8cff;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f6f7f9;
+      --panel: #ffffff;
+      --line: #e4e7ec;
+      --text: #1b1f27;
+      --muted: #626b7a;
+      --accent: #2f6bdd;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+      "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 64px 24px 96px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 8px; }
+  header img { width: 64px; height: 64px; border-radius: 16px; display: block; }
+  h1 { font-size: 26px; margin: 0; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); font-size: 14px; margin-top: 2px; }
+  .lede {
+    margin: 32px 0 0;
+    font-size: 17px;
+    color: var(--text);
+  }
+  h2 {
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    font-weight: 600;
+    margin: 48px 0 16px;
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px 22px;
+  }
+  ul { margin: 0; padding-left: 20px; }
+  li { margin: 8px 0; }
+  li:first-child { margin-top: 0; }
+  li:last-child { margin-bottom: 0; }
+  strong { font-weight: 600; }
+  .muted { color: var(--muted); }
+  .perm { display: grid; gap: 12px; }
+  .perm-row {
+    display: grid;
+    grid-template-columns: 132px 1fr;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .perm-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .perm-row:first-child { padding-top: 0; }
+  .perm-name { font-weight: 600; font-size: 14px; }
+  .perm-why { color: var(--muted); font-size: 14px; }
+  @media (max-width: 520px) {
+    .perm-row { grid-template-columns: 1fr; gap: 4px; }
+  }
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 13px;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <img src="logo.png" alt="胖虎音乐">
+    <div>
+      <h1>胖虎音乐</h1>
+      <div class="sub">PanghuMusic</div>
+    </div>
+  </header>
+
+  <p class="lede">
+    胖虎音乐是一款音乐播放器应用。用户在应用内主动扫码授权后，可将自己
+    115 网盘指定文件夹中的音频文件作为在线曲库流式播放。
+  </p>
+
+  <h2>用途与工作方式</h2>
+  <div class="card">
+    <ul>
+      <li>用户自行扫码登录自己的 115 账号，授权仅保存在用户本机设备上。</li>
+      <li>应用读取用户<strong>指定的音乐文件夹</strong>中的音频文件列表，用于展示曲库。</li>
+      <li>播放时按需向 115 请求该文件的临时直链，直接由设备拉流播放。</li>
+      <li>用户主动选择删除时，应用调用删除接口移除该文件。</li>
+    </ul>
+  </div>
+
+  <h2>申请的接口权限及理由</h2>
+  <div class="card perm">
+    <div class="perm-row">
+      <div class="perm-name">查看文件</div>
+      <div class="perm-why">列出用户指定音乐文件夹内的音频文件，构建曲库列表。</div>
+    </div>
+    <div class="perm-row">
+      <div class="perm-name">删除 / 修改文件</div>
+      <div class="perm-why">仅在用户于应用内明确确认删除某首歌曲时调用，无后台自动操作。</div>
+    </div>
+  </div>
+
+  <h2>数据与隐私</h2>
+  <div class="card">
+    <ul>
+      <li><strong>不上传</strong>任何文件到 115 或任何其他服务器。</li>
+      <li><strong>不分享、不分发</strong>用户的文件，不提供任何形式的文件下载链接对外公开。</li>
+      <li>不将用户账号共享给他人使用，不提供图床、文件分发类服务。</li>
+      <li>授权凭证仅存储在用户本机（系统安全存储），不上传至开发者服务器。</li>
+      <li>应用不含广告、不含统计分析 SDK，不收集与音乐播放无关的个人信息。</li>
+    </ul>
+  </div>
+
+  <h2>联系方式</h2>
+  <div class="card">
+    <p style="margin:0">
+      如有任何疑问或需要停止授权，可通过邮箱
+      <a href="mailto:contact@456090.com">contact@456090.com</a> 联系开发者。
+      <span class="muted">你也可以随时在 115 账号的「授权管理」中撤销本应用的授权。</span>
+    </p>
+  </div>
+
+  <footer>
+    胖虎音乐 PanghuMusic · 本页面仅用于说明应用的用途与权限范围。
+  </footer>
+
+</div>
+</body>
+</html>
